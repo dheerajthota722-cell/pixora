@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PixoraDynamoDBTableOperations",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_Availability",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_Bookings",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_Customers",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_Feedback",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_Notifications",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_PhotographerPrices",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_Photographers",
+        "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/Pixora_PhotographerSettings"
+      ]
+    },
+    {
+      "Sid": "PublishPixoraNotifications",
+      "Effect": "Allow",
+      "Action": [ "sns:Publish" ],
+      "Resource": "arn:aws:sns:ap-southeast-2:ACCOUNT_ID:pixora-booking-events"
+    },
+    {
+      "Sid": "WritePixoraApplicationLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:ap-southeast-2:ACCOUNT_ID:log-group:/pixora/*"
+    }
+  ]
+}

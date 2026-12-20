@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211b2d">
+  <title>{% block title %}Pixora | Find your photographer{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% if session.get('role') == 'customer' %}{{ url_for('home', mode='all') }}{% elif session.get('role') == 'photographer' %}{{ url_for('photographer_dashboard', photographer_id=session.get('photographer_id')) }}{% else %}{{ url_for('index') }}{% endif %}" aria-label="Pixora home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><rect x="5" y="5" width="38" height="38" rx="13" fill="#e8c2b9"/><path d="M15 18h5l2.4-3h7.2l2.4 3h3v15H15z" fill="none" stroke="#30243b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="26" cy="25.5" r="5.3" fill="none" stroke="#30243b" stroke-width="2.2"/><circle cx="34" cy="20.5" r="1.4" fill="#30243b"/></svg></span><span class="brand-word">Pixora</span></a>
+    <nav>
+      {% if session.get('role') == 'customer' %}
+        <a href="{{ url_for('home', mode='all') }}">Discover</a>
+        <a href="{{ url_for('customer_dashboard') }}">My dashboard</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('customer_dashboard') }}#notifications">Notifications</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+      {% elif session.get('role') == 'photographer' %}
+        <a href="{{ url_for('photographer_dashboard', photographer_id=session.get('photographer_id')) }}">My dashboard</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('photographer_dashboard', photographer_id=session.get('photographer_id')) }}#notifications">Notifications</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('login_choice') }}">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><strong>pixora</strong><span>Every moment deserves to be remembered.</span></footer>
+  <script>
+  // Preserve the current dashboard position after POST actions (save/delete/update).
+  (function () {
+    const key = 'PixoraRestoreScrollY';
+    document.addEventListener('submit', function (event) {
+      if (event.target && event.target.tagName === 'FORM') {
+        try { sessionStorage.setItem(key, String(window.scrollY || 0)); } catch (_) {}
+      }
+    }, true);
+    window.addEventListener('pageshow', function () {
+      try {
+        const saved = sessionStorage.getItem(key);
+        if (saved !== null) {
+          sessionStorage.removeItem(key);
+          const y = Number(saved);
+          if (Number.isFinite(y)) requestAnimationFrame(() => window.scrollTo(0, y));
+        }
+      } catch (_) {}
+    });
+  })();
+  </script>
+</body>
+</html>
